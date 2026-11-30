@@ -1,14 +1,26 @@
-public abstract class DungeonItem implements Comparable<DungeonItem>{
-    String name = "";
-    String description = "";
-    int value = 0;
-    public DungeonItem(String name,String description, int value){
-        this.name = name;
-        this.description = description;
-        this.value = value;
-    }
-    public String getName() {
-        return this.name;
-    }
+public abstract class DungeonItem
+        implements Comparable<DungeonItem> {
 
+    // Abstract getters
+    public abstract String getName();
+
+    public abstract String getDescription();
+
+    public abstract int getValue();
+
+    // Abstract setters
+    public abstract void setName(String name);
+
+    public abstract void setDescription(String description);
+
+    public abstract void setValue(int value);
+
+    // Abstract display methods
+    public abstract void displayItemInfo();
+
+    public abstract void displayDetails();
+
+    // Abstract comparison method
+    @Override
+    public abstract int compareTo(DungeonItem other);
 }
