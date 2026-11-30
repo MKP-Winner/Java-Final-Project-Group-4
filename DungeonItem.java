@@ -1,4 +1,3 @@
-public abstract class DungeonItem implements Comparable<DungeonItem>{
+public abstract class DungeonItem{
     
-    public abstract int compareTo(DungeonItem d);
 }
