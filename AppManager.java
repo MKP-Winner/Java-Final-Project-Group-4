@@ -11,7 +11,9 @@ public abstract class AppManager extends DungeonItem{
         System.out.println("1: load data");
         System.out.println("2: save data");
         System.out.println("3: start adventure");
-        System.out.println("4: other options");
+        System.out.println("4: bestiary");
+        System.out.println("5: inventory");
+        System.out.println("6: achievements");
     }
     /**     (non-Javadoc)
      * method to take in a user decision as to what menu option they want to execute 
@@ -34,7 +36,9 @@ public abstract class AppManager extends DungeonItem{
                 case 1 -> System.out.println("filler");// code to load data from save file
                 case 2 -> System.out.println("filler");// code to save data from save file
                 case 3 -> System.out.println("filler");// code to start the game
-                case 4 -> System.out.println("filler");// code to do another option etc
+                case 4 -> System.out.println("filler");// code to open up the bestiary
+                case 5 -> System.out.println("filler");// code to open up discovered items
+                case 6 -> System.out.println("filler");// code to view achievements 
                 default ->  throw new RuntimeException("invalid menu option try again");
             }
             }catch(Exception e){
