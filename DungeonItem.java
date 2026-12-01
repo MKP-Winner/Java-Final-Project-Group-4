@@ -1,4 +1,5 @@
-public abstract class DungeonItem implements Comparable<DungeonItem> {
+public abstract class DungeonItem
+        implements Comparable<DungeonItem> {
 
     // Abstract getters
     public abstract String getName();
