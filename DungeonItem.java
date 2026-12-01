@@ -1,4 +1,26 @@
-public abstract class DungeonItem implements Comparable<DungeonItem>{
-    
-    public abstract int compareTo(DungeonItem d);
+public abstract class DungeonItem
+        implements Comparable<DungeonItem> {
+
+    // Abstract getters
+    public abstract String getName();
+
+    public abstract String getDescription();
+
+    public abstract int getValue();
+
+    // Abstract setters
+    public abstract void setName(String name);
+
+    public abstract void setDescription(String description);
+
+    public abstract void setValue(int value);
+
+    // Abstract display methods
+    public abstract void displayItemInfo();
+
+    public abstract void displayDetails();
+
+    // Abstract comparison method
+    @Override
+    public abstract int compareTo(DungeonItem other);
 }
