@@ -23,6 +23,4 @@ public abstract class DungeonItem
     // Abstract comparison method
     @Override
     public abstract int compareTo(DungeonItem other);
-public abstract class DungeonItem{
-    
 }
