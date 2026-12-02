@@ -17,5 +17,6 @@ public static void main(String[] args){
     bestiary.add(MonsterBestiaryOption(4, 130, "A towering brute constructed from jagged, hyper-dense shards of corrupted crystal."))
     bestiary.add(MonsterBestiaryOption(4, 140, "A ferocious, hound-like beast of pure darkness that hunts by tracking magical resonance."))
     bestiary.add(MonsterBestiaryOption(5, 200, "An elite, floating apparition that drains the life force of careless adventurers."))
-    bestiary.add(MonsterBestiaryOption(5, 1000, "The former Arch-Mage of Aethelgard, now transformed into a towering entity of shadow and crystalline armor guarding the heart of the Citadel."))
+    bestiary.add(MonsterBestiaryOption(5, 1000, "The former Arch-Mage of Aethelgard, now transformed into a towering entity of shadow and crystalline armor guarding the heart of the Citadel."))\
+    
 }
