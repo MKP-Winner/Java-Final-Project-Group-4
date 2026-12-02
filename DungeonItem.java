@@ -24,6 +24,10 @@ public abstract class DungeonItem
 
     public abstract void displayDetails();
 
+    // methods for app manager to be implemented within appmanager
+    public abstract int menuSelect();
+    public abstract void selectionExecute();
+
     // Abstract comparison method
     @Override
     public abstract int compareTo(DungeonItem other);
