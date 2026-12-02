@@ -53,9 +53,4 @@ public abstract class MonsterBestiaryOption extends DungeonItem{
         this.description = description;
     }
 }
-=======
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
->>>>>>> 339c42280eb49c86edc09883adcba65b6586194c
+
