@@ -1,7 +1,3 @@
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
 public abstract class DungeonItem
         implements Comparable<DungeonItem> {
 
@@ -12,12 +8,16 @@ public abstract class DungeonItem
 
     public abstract int getValue();
 
+    public abstract int getRarityScore();
+
     // Abstract setters
     public abstract void setName(String name);
 
     public abstract void setDescription(String description);
 
     public abstract void setValue(int value);
+
+    public abstract void setRarityScore(int rarityScore);
 
     // Abstract display methods
     public abstract void displayItemInfo();
