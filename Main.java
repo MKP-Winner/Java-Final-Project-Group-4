@@ -31,6 +31,6 @@ public class Main {
 
         // Start the application manager
         AppManager appManager = new AppManager();
-        appManager.runMenu();
+        appManager.menuSelect();
     }
 }

@@ -1,16 +1,31 @@
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
+/*
+ * "Our group has only used resources indicated below that are allowable. 
+ * Any use of AI followed the course AI Use Policy and is documented in our code. 
+ * The work submitted is our group's, and only our group's work."
+ * 
+ * Group Signatures: Mithun, Keniel, Tristan, Kshetragna
+ */
 
 import java.util.Random;
 import java.util.Scanner;
 
-
+/**
+ * Title: CombatEngine.java
+ * Group Project: Text-Based Adventure & Dungeons Explorer
+ * 
+ * Description:
+ * Manages turn-based combat encounters against citadel monsters and the final boss,
+ * handling player actions (attack, defend, heal, flee), damage calculations, 
+ * and multi-phase boss mechanics.
+ */
 public class CombatEngine {
     private Random random;
     private Scanner scanner;
 
+    /**
+     * Default Constructor
+     * Initializes random number generator and input scanner for combat choices.
+     */
     public CombatEngine() {
         this.random = new Random();
         this.scanner = new Scanner(System.in);
@@ -25,7 +40,6 @@ public class CombatEngine {
      * @return boolean  True if the player survived/won, false if defeated
      * @throws TrapTriggeredException Thrown when player flees into an active trap
      */
-
     public boolean startBattle(String enemyName, int enemyHP, boolean isBoss) throws TrapTriggeredException {
         int playerHP = 100;
         int maxEnemyHP = enemyHP;
@@ -128,4 +142,3 @@ public class CombatEngine {
         return false;
     }
 }
-
