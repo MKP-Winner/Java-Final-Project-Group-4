@@ -1,77 +1,89 @@
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
+/*
+ "Our group has only used resources indicated below that are allowable. 
+ Any use of AI followed the course AI Use Policy and is documented in our code. 
+ The work submitted is our group's, and only our group's work."
+ Group Signatures: Mithun, Keniel, Tristan, Kshetragna
+ */
 
 import java.util.ArrayList;
 
+/**
+ * Title: AchievementOption.java
+ * Author: Kshetragna
+ * Group Project: Text-Based Adventure & Dungeons Explorer
+ * 
+ * Description:
+ * Manages and tracks player milestones and achievements unlocked during 
+ * dungeon exploration. Extends DungeonItem and implements GameOption.
+ */
 public class AchievementOption extends DungeonItem implements GameOption {
 
-    //creating variables
-    private String name;
-    private String description;
-    private int value;
     private ArrayList<String> achievements;
 
-    //contructor used to keep track of the players acheievmnets
+    /**
+     * Default Constructor
+     * Passes default values (name, description, value, rarityScore) up to 
+     * the abstract DungeonItem parent constructor.
+     */
     public AchievementOption() {
-        name = "Achievement Tracker";
-        description = "Tracks player achievement";
-        value = 0;
-
-        achievements = new ArrayList<String>();
-    }
-
-    //getter methods
-    public String getName(){
-        return name;
-    }
-    public String getDescription() {
-        return description;
-    }
-    public int getValue(){
-        return value;
-    }
-
-    //setter methods
-    public void setName(String name){
-        this.name = name;
-    }
-    public void setDescription(String description) {
-        this.description = description;
-    }
-    public void setVale(int value){
-        this.value = value;
-    }
-
-    //displays basic info
-    public void displayItemInfo() {
-        System.out.println(name);
-        System.out.println(description);
-    }
-    //displays all the achievemnets
-    public void displayDetails() {
-        System.out.println("Achievements - ");
+        super("Achievement Tracker", "Tracks player achievements unlocked in Aethelgard.", 0, 1);
         
-        for (int i = 0; i < achievements.size(); i++) {
-            System.out.println(achievements.get(i));
-        }
-
-    }
-    //comparing all the achievemnt values
-    public int compareTo(DungeonItem other) {
-        if (value > other.getValue()) {
-            return 1;
-        }
-        else if (value < other.getValue() ) {
-            return -1;
-        }
-        else {
-            return 0;
-        }
+        this.achievements = new ArrayList<String>();
+        
+        // Default unlocked achievements for demonstration
+        achievements.add("First Steps: Entered the Citadel of Aethelgard");
+        achievements.add("Hazard Survivor: Disarmed or survived a dungeon trap");
+        achievements.add("Vanquisher: Defeated a Void Crawler in combat");
     }
 
+    // --- GameOption Interface Methods ---
+
+    @Override
+    public String getDescription() {
+        return "Achievement Tracker (View Unlocked Milestones & Progress)";
+    }
+
+    @Override
     public void run() {
+        System.out.println("\n=== CITADEL ACHIEVEMENTS ===");
         displayDetails();
+    }
+
+    // --- Abstract DungeonItem Methods Implementation ---
+
+    @Override
+    public void displayItemInfo() {
+        System.out.println("Item: " + getName() + " | Unlocked Achievements: " + achievements.size());
+    }
+
+    @Override
+    public void displayDetails() {
+        System.out.println("Description: " + super.getDescription());
+        System.out.println("\nUnlocked Badges:");
+        
+        if (achievements.isEmpty()) {
+            System.out.println("  [No achievements unlocked yet. Explore the Citadel to earn badges!]");
+        } else {
+            for (int i = 0; i < achievements.size(); i++) {
+                System.out.println("  " + (i + 1) + ". " + achievements.get(i));
+            }
+        }
+        System.out.println("----------------------------------");
+    }
+
+    // --- Custom Achievement Helper Methods ---
+
+    /**
+     * Adds a newly unlocked achievement to the tracker.
+     * 
+     * @param achievement The achievement title/description to unlock
+     */
+    public void unlockAchievement(String achievement) {
+        achievements.add(achievement);
+        System.out.println("\n[ACHIEVEMENT UNLOCKED]: " + achievement);
+    }
+
+    public ArrayList<String> getAchievements() {
+        return achievements;
     }
 }
