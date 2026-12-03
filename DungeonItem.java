@@ -1,3 +1,7 @@
+/* Our group has only used resources indicated below that are allowable. 
+Any use of AI followed the course AI Use Policy and is documented in our code. 
+The work submitted is our group's, and only our group's work.
+*/
 public abstract class DungeonItem
         implements Comparable<DungeonItem> {
 
@@ -24,11 +28,8 @@ public abstract class DungeonItem
 
     public abstract void displayDetails();
 
-    // methods for app manager to be implemented within appmanager
-    public abstract int menuSelect();
-    public abstract void selectionExecute();
-
     // Abstract comparison method
     @Override
     public abstract int compareTo(DungeonItem other);
-}
+
+
