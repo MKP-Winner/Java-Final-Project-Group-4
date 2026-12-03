@@ -89,3 +89,4 @@ public class MonsterBestiaryOption extends DungeonItem implements GameOption {
     public void setReward(int reward) {
         this.value = reward;
     }
+}

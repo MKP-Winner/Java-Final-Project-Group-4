@@ -25,12 +25,24 @@ public class Main {
         bestiary.add(new MonsterBestiaryOption(4, 140, "A ferocious, hound-like beast of pure darkness that hunts by tracking magical resonance.", "Void Hound"));
         bestiary.add(new MonsterBestiaryOption(5, 200, "An elite, floating apparition that drains the life force of careless adventurers.", "Shadow Wraith"));
         bestiary.add(new MonsterBestiaryOption(5, 1000, "The former Arch-Mage of Aethelgard, now transformed into a towering entity of shadow and crystalline armor guarding the heart of the Citadel.", "Malakor, The Void Warden"));
-
+        ArrayList<LootVaultOption> lootVault = new ArrayList<>();
+        lootVault.add(new LootVaultOption("Aether-Charged Blade", "A sword humming with residual energy from the shattered nexus lattice.", 150, 3, 0, 10, 0, "Weapon"));
+        lootVault.add(new LootVaultOption("Shadow-Piercer Dagger", "A lightweight blade crafted to cut through the dark shrouds of dungeon beasts.", 85, 2, 0, 7, 0, "Weapon"));
+        lootVault.add(new LootVaultOption("Crystalline Staff of Aethelgard", "A powerful relic once wielded by the Citadel's arch-mages.", 500, 5, 0, 15, 0, "Weapon"));
+        lootVault.add(new LootVaultOption("Iron-Plated Explorer Vest", "Standard-issue leather gear reinforced with iron plates for novice adventurers.", 50, 1, 0, 0, 5, "Armor"));
+        lootVault.add(new LootVaultOption("Void-Woven Cloak", "Absorbs minor dark elemental attacks, reducing damage from shadow creatures.", 300, 4, 0, 0, 10, "Armor"));
+        lootVault.add(new LootVaultOption("Aether Shield", "Projects a shimmering barrier capable of deflecting heavy boss attacks.", 350, 4, 0, 0, 15, "Armor"));
+        lootVault.add(new LootVaultOption("Minor Health Potion", "Restores 30 Health Points during a battle.", 25, 1, 30, 0, 0, "Consumable"));
+        lootVault.add(new LootVaultOption("Greater Elixir of Vitality", "Fully restores player health and temporarily boosts defense.", 120, 3, 100, 0, 5, "Consumable"));
+        lootVault.add(new LootVaultOption("Smoke Bomb of Escape", "Allows the explorer to successfully flee from a dangerous monster encounter without triggering a penalty.", 40, 2, 0, 0, 0, "Consumable"));
+        lootVault.add(new LootVaultOption("Shattered Nexus Fragment", "A glowing piece of the original crystal lattice. Essential for beating the final boss.", 1000, 5, 0, 0, 0, "Relic"));
+        lootVault.add(new LootVaultOption("Corrupted Core", "Dropped by elite dungeon monsters; highly sought after by traders.", 600, 4, 0, 0, 0, "Relic"));
+        lootVault.add(new LootVaultOption("Ancient Scroll of Aethelgard", "Contains historical lore and hints about the Citadel's hidden chambers.", 75, 2, 0, 0, 0, "Relic"));
         // Print out the bestiary to verify it works
         System.out.println("\nLoaded " + bestiary.size() + " monsters into the bestiary database.");
 
         // Start the application manager
         AppManager appManager = new AppManager();
-        appManager.runMenu();
+        appManager.menuSelect();
     }
 }
