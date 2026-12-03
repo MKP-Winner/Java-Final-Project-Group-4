@@ -40,17 +40,17 @@ public class AchievementOption extends DungeonItem implements GameOption {
     public void setDescription(String description) {
         this.description = description;
     }
-    public void setVale(int value){
+    public void setValue(int value){
         this.value = value;
     }
 
     //displays basic info
-    public void displayItemInfo() {
+    public void displayItemInformation() {
         System.out.println(name);
         System.out.println(description);
     }
     //displays all the achievemnets
-    public void displayDetails() {
+    public void displayAchievements() {
         System.out.println("Achievements - ");
         
         for (int i = 0; i < achievements.size(); i++) {

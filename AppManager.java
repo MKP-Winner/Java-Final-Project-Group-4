@@ -29,6 +29,13 @@ public abstract class AppManager extends DungeonItem{
         int selection = userIn.nextInt();
         return selection;
     }
+
+    //variables
+    private int id;
+    private String name;
+    private int score;
+    private int dungeonsCleared;
+    
     /**    (non-Javadoc)
      * method that checks user input to actually execute attached functionality 
      * @see DungeonItem#selectionExecute()
@@ -39,7 +46,7 @@ public abstract class AppManager extends DungeonItem{
             try{
              switch(menuSelect()){
                 case 1 -> System.out.println("filler");// code to load data from save file
-                case 2 -> System.out.println("filler");// code to save data from save file
+                case 2 -> UserFile.savePlayer(id, name, score, dungeonsCleared);// code to save data from save file
                 case 3 -> System.out.println("filler");// code to start the game
                 case 4 -> System.out.println("filler");// code to open up the bestiary
                 case 5 -> System.out.println("filler");// code to open up discovered items
