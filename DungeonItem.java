@@ -83,6 +83,8 @@ public abstract class DungeonItem implements Comparable<DungeonItem> {
     // --- Comparable Implementation ---
 
     @Override
-    public abstract int compareTo(DungeonItem other);
-
-
+    public int compareTo(DungeonItem other) {
+        // Compares items primarily by their rarity score for sorting
+        return Integer.compare(this.rarityScore, other.getRarityScore());
+    }
+}
