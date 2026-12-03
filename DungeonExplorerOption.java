@@ -1,10 +1,21 @@
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
+/*
+ * "Our group has only used resources indicated below that are allowable. 
+ * Any use of AI followed the course AI Use Policy and is documented in our code. 
+ * The work submitted is our group's, and only our group's work."
+ * 
+ * Group Signatures: Mithun, Keniel, Tristan, Kshetragna
+ */
 
 import java.util.Scanner;
 
+/**
+ * Title: DungeonExplorerOption.java
+ * Author: Mithun
+ * Group Project: Text-Based Adventure & Dungeons Explorer
+ * 
+ * Description:
+ * Manages the core adventure loop, room navigation, trap triggers, and combat sequences.
+ */
 public class DungeonExplorerOption extends DungeonItem implements GameOption {
     private Scanner scanner;
     private CombatEngine combatEngine; 
@@ -12,23 +23,29 @@ public class DungeonExplorerOption extends DungeonItem implements GameOption {
 
     // Default Constructor
     public DungeonExplorerOption() {
-        super("Aether Map", 1, 50); // Calls Parent Constructor (DungeonItem)
+        // Calls parent constructor in abstract DungeonItem
+        super("Aether Map", "A magical parchment charting the Citadel ruins.", 50, 1); 
         this.scanner = new Scanner(System.in);
         this.combatEngine = new CombatEngine();
         this.currentRoom = 1;
     }
 
-    // Parameterized Constructor
-    public DungeonExplorerOption(String name, int rarityScore, int goldValue) {
-        super(name, rarityScore, goldValue); // Calls Parent Constructor
-        this.scanner = new Scanner(System.in);
-        this.combatEngine = new CombatEngine();
-        this.currentRoom = 1;
-    }
-
+    // Required by GameOption interface for AppManager menu display
     @Override
     public String getDescription() {
         return "Explore the Shattered Citadel (Maze Navigation, Traps, & Boss Fight)";
+    }
+
+    // Required by DungeonItem abstract parent class
+    @Override
+    public void displayItemInfo() {
+        System.out.println(name + " | Rarity: " + rarityScore + " | Value: " + value);
+    }
+
+    @Override
+    public void displayDetails() {
+        System.out.println("Item: " + name);
+        System.out.println("Details: " + description);
     }
 
     @Override
@@ -53,9 +70,6 @@ public class DungeonExplorerOption extends DungeonItem implements GameOption {
         }
     }
 
-    /**
-     * Room 1: Entrance Hall logic.
-     */
     private boolean handleRoomOne() {
         System.out.println("You stand in the Entrance Hall. Shadows flicker across cold stone pillars.");
         System.out.println("1) Move forward toward the Sound of Skittering (Room 2)");
@@ -70,22 +84,18 @@ public class DungeonExplorerOption extends DungeonItem implements GameOption {
             currentRoom = 2;
         } else if (choice.equals("2")) {
             try {
-                // Simulates triggering a custom exception
                 throw new TrapTriggeredException("The wall runes erupt in dark energy! Trap triggered!");
             } catch (TrapTriggeredException e) {
                 System.out.println("\n[CUSTOM EXCEPTION CAUGHT]: " + e.getMessage());
             }
         } else if (choice.equals("3")) {
-            return false; // Exit exploration back to AppManager
+            return false; 
         } else {
             System.out.println("Invalid choice.");
         }
         return true;
     }
 
-    /**
-     * Room 2: Monster Chamber logic.
-     */
     private boolean handleRoomTwo() {
         System.out.println("You enter the Grand Corridor. A Void Crawler drops from the ceiling!");
 
@@ -95,7 +105,7 @@ public class DungeonExplorerOption extends DungeonItem implements GameOption {
                 System.out.println("\nWith the monster slain, the path to the Nexus Chamber opens!");
                 currentRoom = 3;
             } else {
-                return false; // Player defeated, exit loop
+                return false; 
             }
         } catch (TrapTriggeredException e) {
             System.out.println("\n[CUSTOM EXCEPTION CAUGHT]: " + e.getMessage());
@@ -104,9 +114,6 @@ public class DungeonExplorerOption extends DungeonItem implements GameOption {
         return true;
     }
 
-    /**
-     * Room 3: Final Boss Chamber (Malakor).
-     */
     private boolean handleBossRoom() {
         System.out.println("\n*** YOU HAVE ENTERED THE NEXUS CHAMBER ***");
         System.out.println("Malakor, The Void Warden looms before the shattered crystal lattice!");
@@ -122,6 +129,6 @@ public class DungeonExplorerOption extends DungeonItem implements GameOption {
             System.out.println("\n[CUSTOM EXCEPTION CAUGHT]: " + e.getMessage());
         }
 
-        return false; // End of exploration session
+        return false; 
     }
 }
