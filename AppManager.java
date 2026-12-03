@@ -4,13 +4,10 @@ Any use of AI followed the course AI Use Policy and is documented in our code.
 The work submitted is our group's, and only our group's work.
 */
 import java.util.Scanner;
-public abstract class AppManager extends DungeonItem{
+public class AppManager{
 
-    public int compareTo(DungeonItem d){
-        return 1; // make proper comparison later 
-    }
     /**
-     * 
+     * method to display the menu options to the user
      */
     public void displayMenu(){
         System.out.println("1: load data");
@@ -20,22 +17,15 @@ public abstract class AppManager extends DungeonItem{
         System.out.println("5: inventory");
         System.out.println("6: achievements");
     }
-    /**     (non-Javadoc)
-     * method to take in a user decision as to what menu option they want to execute 
-     * @see DungeonItem#menuSelect()
+
+    /**
+     * method to take in a user decision as to what menu option they want to execute
      */
     public int menuSelect(){
         Scanner userIn = new Scanner(System.in);
         int selection = userIn.nextInt();
         return selection;
     }
-
-    //variables
-    private int id;
-    private String name;
-    private int score;
-    private int dungeonsCleared;
-    
     /**    (non-Javadoc)
      * method that checks user input to actually execute attached functionality 
      * @see DungeonItem#selectionExecute()
