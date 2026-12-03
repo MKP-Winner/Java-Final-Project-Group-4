@@ -1,4 +1,4 @@
-public abstract class LootVaultOption extends DungeonItem implements GameOption {
+public class LootVaultOption extends DungeonItem implements GameOption {
     private String name = "";
     private String description = "";
     private int value = 0;

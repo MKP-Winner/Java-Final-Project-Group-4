@@ -2,7 +2,7 @@
 Any use of AI followed the course AI Use Policy and is documented in our code. 
 The work submitted is our group's, and only our group's work.
 */
-public abstract class MonsterBestiaryOption extends DungeonItem{
+public class MonsterBestiaryOption extends DungeonItem{
     private int threat = 0;
     private int reward = 0;
     private String description = "";

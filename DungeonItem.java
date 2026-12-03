@@ -33,3 +33,4 @@ public abstract class DungeonItem
     public abstract int compareTo(DungeonItem other);
 
 
+        }
