@@ -26,6 +26,13 @@ public class AppManager{
         int selection = userIn.nextInt();
         return selection;
     }
+
+    //variables
+    private int id;
+    private String name;
+    private int score;
+    private int dungeonsCleared;
+
     /**    (non-Javadoc)
      * method that checks user input to actually execute attached functionality 
      * @see DungeonItem#selectionExecute()
