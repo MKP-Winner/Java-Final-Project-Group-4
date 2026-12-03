@@ -2,7 +2,7 @@
 Any use of AI followed the course AI Use Policy and is documented in our code. 
 The work submitted is our group's, and only our group's work.
 */
-public class MonsterBestiaryOption extends DungeonItem{
+public abstract class MonsterBestiaryOption extends DungeonItem{
     private int threat = 0;
     private int reward = 0;
     private String description = "";
@@ -13,49 +13,47 @@ public class MonsterBestiaryOption extends DungeonItem{
         this.description = description;
     }
 
-    /**
-     * javadoc for all getters
-     * @return returns the stored value for given class variable 
-     */
-    public int getThreat(){
-        return this.threat;
+    @Override
+    public void run() {
+        // Executes display logic when selected from the main menu loop
+        displayDetails();
     }
 
-    public int getReward(){
-        return this.reward;
+    // --- Abstract DungeonItem Methods Implementation ---
+
+    @Override
+    public void displayItemInfo() {
+        System.out.println("Monster: " + name + " | Threat Level: " + rarityScore + " | Reward: " + value + " Gold");
     }
 
-    public String getDescription(){
+    @Override
+    public void displayDetails() {
+        System.out.println("\n----------------------------------");
+        System.out.println("Creature Name: " + name);
+        System.out.println("Threat Level:  " + rarityScore);
+        System.out.println("Gold Reward:   " + value + " Gold");
+        System.out.println("Lore Entry:    " + description);
+        System.out.println("----------------------------------");
+    }
+
+    // --- Domain Specific Getters & Setters ---
+
+    public int getThreat() {
+        return this.rarityScore;
+    }
+
+    public int getReward() {
+        return this.value;
+    }
+
+    public String getBestiaryDescription() {
         return this.description;
     }
 
-    /**
-     * changes the threat value for a creature
-     * @param threat the threat level of the monster
-     */
-    public void setThreat(int threat){
-        this.threat = threat;
+    public void setThreat(int threat) {
+        this.rarityScore = threat;
     }
 
-    /**
-     * changes the reward value for a creature
-     * @param reward the reward in gold the player receives for vanquishing the monster 
-     */
-    public void setReward(int reward){
-        this.reward = reward;
+    public void setReward(int reward) {
+        this.value = reward;
     }
-    
-    /**
-     * changes the description of the creature 
-     * @param description the description of the monster
-     */
-    public void setDescription(String description){
-        this.description = description;
-    }
-}
-=======
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
->>>>>>> 339c42280eb49c86edc09883adcba65b6586194c
