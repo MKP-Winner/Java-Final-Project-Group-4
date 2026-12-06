@@ -33,7 +33,7 @@ public class AppManager{
     private int score;
     private int dungeonsCleared;
 
-    /**    (non-Javadoc)
+    /**    (non-Javadoc) 
      * method that checks user input to actually execute attached functionality 
      * @see DungeonItem#selectionExecute()
      */
