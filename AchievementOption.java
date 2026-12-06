@@ -41,7 +41,7 @@ public class AchievementOption extends DungeonItem implements GameOption {
 
     //returns the name
     @Override 
-    public STring getName() {
+    public String getName() {
         return name;
     }
 
@@ -72,7 +72,7 @@ public class AchievementOption extends DungeonItem implements GameOption {
     //changing the description
     @Override 
     public void setDescription(String desciption) {
-        this.description = description;
+        this.description = desciption;
     }
 
     //changing the value
@@ -107,9 +107,9 @@ public class AchievementOption extends DungeonItem implements GameOption {
             System.out.println("No achievements unlocked yet.");
         }
         for (int i = 0; i < achievements.size(); i++) {
-            System.out.println(i + 1) + ". " + achievements.get(i));
+            System.out.println((i + 1) + ". " + achievements.get(i));
         }
-        System.out.println(========================);
+        System.out.println("========================");
     }
     //compares 2 dungeonsItems by the rarity score
     @Override 
@@ -125,7 +125,7 @@ public class AchievementOption extends DungeonItem implements GameOption {
         if (dungeonsCleared >= 5) {
             unlockAchievement("Master Cartographer");
         }
-        if (discoveredMonster.size() >= 3) {
+        if (defeatedMonster.size() >= 3) {
             unlockAchievement("Monster Hunter");
         }
         if (discoveredMonster.size() >= 10) {
@@ -138,7 +138,7 @@ public class AchievementOption extends DungeonItem implements GameOption {
             unlockAchievement("Relic Collector");
         }
         if (totalGoldValue > 500) {
-            unlockAchievement("Hoarder of Aethegard");
+            unlockAchievement("Hoarder of Aethelgard");
         }
     }
     public void unlockAchievement(String achievement) {
@@ -146,5 +146,46 @@ public class AchievementOption extends DungeonItem implements GameOption {
             achievements.add(achievement);
             System.out.println("Achievement unlocked: " + achievement);
         }
+    }
+    //records all the completed dungeon
+    public void recordDungeonCompletion() {
+        dungeonsCleared++;
+        checkAchievements();
+    }
+
+    //records the defeated monster
+    public void recordMonsterDefeated(String monsterName) {
+        if (!defeatedMonster.contains(monsterName)) {
+            defeatedMonster.add(monsterName);
+        }
+        checkAchievements();
+    }
+    //records all the discovered monster
+    public void recordMonsterDiscovered(String monsterName) {
+        if (!discoveredMonster.contains(monsterName)) {
+            discoveredMonster.add(monsterName);
+        }
+        checkAchievements();
+    }
+    //records all the colleceted itens
+    public void recordRareItemCollected(int itemRarity) {
+        if (itemRarity >= 3){
+            rareItemsCollected++;
+        }
+        checkAchievements();
+    }
+    //adds the values of the gold items collected
+    public void recordGoldValue(int goldValue) {
+        totalGoldValue += goldValue;
+        checkAchievements();
+    }
+    //records when the final boss is defeated
+    public void recordFinalBossDefeated() {
+        FinalBossStatus = true;
+        checkAchievements();
+    }
+    //returns  the unlcoked achievenmts
+    public ArrayList<String> getAchievements() {
+        return achievements;
     }
 }

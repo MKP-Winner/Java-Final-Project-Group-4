@@ -27,11 +27,26 @@ public class AppManager{
         return selection;
     }
 
+    //method to take players informaton
+    public void enterPlayerInformation() {
+        Scanner userIn = new Scanner(System.in);
+        System.out.print("Please enter the player's user Id: ");
+        id = userIn.nextInt();
+        userIn.nextLine();
+        System.out.print("Please ener the adventurer name: ");
+        name = userIn.nextLine();
+        System.out.print("Enter Score: ");
+        score = userIn.nextInt();
+        System.out.print("Enter dungeons cleared: ");
+        dungeonsCleared = userIn.nextInt();
+    }
+
     //variables
     private int id;
     private String name;
     private int score;
     private int dungeonsCleared;
+    private AchievementOption achievementOption = new AchievementOption();
 
     /**    (non-Javadoc) 
      * method that checks user input to actually execute attached functionality 
@@ -39,15 +54,16 @@ public class AppManager{
      */
     public void selectionExecute(){
         boolean repeat = false;
-        do{
+        do{ 
             try{
              switch(menuSelect()){
-                case 1 -> System.out.println("filler");// code to load data from save file
-                case 2 -> UserFile.savePlayer(id, name, score, dungeonsCleared);// code to save data from save file
+                case 1 -> UserFile.loadPlayers();// code to load data from save file
+                case 2 -> {enterPlayerInformation();
+                    UserFile.savePlayer(id, name, score, dungeonsCleared);}// code to save data from save file
                 case 3 -> System.out.println("filler");// code to start the game
                 case 4 -> System.out.println("filler");// code to open up the bestiary
                 case 5 -> System.out.println("filler");// code to open up discovered items
-                case 6 -> System.out.println("filler");// code to view achievements 
+                case 6 -> achievementOption.run();// code to view achievements 
                 default ->  throw new RuntimeException("invalid menu option try again");
             }
             }catch(Exception e){
