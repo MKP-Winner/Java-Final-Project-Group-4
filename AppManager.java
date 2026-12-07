@@ -6,6 +6,7 @@
  * Group Signatures: Mithun, Keniel, Tristan, Kshetragna
  */
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -84,46 +85,36 @@ public class AppManager {
         score = scanner.nextInt();
 
         System.out.print("Enter dungeons cleared: ");
-        while (!scanner.hasNextInt()) {
-            System.out.println("Invalid number. Enter a valid integer:");
-            scanner.next();
-        }
-        dungeonsCleared = scanner.nextInt();
-        scanner.nextLine();
+        dungeonsCleared = userIn.nextInt();
     }
 
-    /**
-     * Main control loop that displays the menu and executes selected functionality.
+    //variables
+    private int id;
+    private String name;
+    private int score;
+    private int dungeonsCleared;
+    private AchievementOption achievementOption = new AchievementOption();
+
+    /**    (non-Javadoc) 
+     * method that checks user input to actually execute attached functionality 
+     * @see DungeonItem#selectionExecute()
      */
-    public void selectionExecute() {
-        Scanner scanner = new Scanner(System.in);
-        boolean running = true;
-
-        System.out.println("\nWelcome, Explorer! Accessing the Citadel App Manager...");
-
-        while (running) {
-            displayMenu();
-            int choice = menuSelect(scanner);
-
-            try {
-                switch (choice) {
-                    case 1 -> UserFile.loadPlayers();
-                    case 2 -> {
-                        enterPlayerInformation(scanner);
-                        UserFile.savePlayer(id, name, score, dungeonsCleared);
-                    }
-                    case 3 -> explorerOption.run(); // Start dungeon adventure
-                    case 4 -> bestiaryOption.run(); // View monster bestiary
-                    case 5 -> lootVaultOption.run(); // View loot vault inventory
-                    case 6 -> achievementOption.run(); // View achievements
-                    case 7 -> {
-                        System.out.println("Exiting Citadel of Aethelgard. Farewell, Explorer!");
-                        running = false;
-                    }
-                    default -> System.out.println("[ERROR]: Invalid menu option. Please choose between 1 and 7.");
-                }
-            } catch (Exception e) {
-                System.out.println("[ERROR]: An unexpected error occurred: " + e.getMessage());
+    public void selectionExecute(){
+        boolean repeat = false;
+        do{ 
+            try{
+             switch(menuSelect()){
+                case 1 -> UserFile.loadPlayers();// code to load data from save file
+                case 2 -> {enterPlayerInformation();
+                    UserFile.savePlayer(id, name, score, dungeonsCleared);}// code to save data from save file
+                case 3 -> System.out.println("filler");// code to start the game
+                case 4 -> System.out.println("filler");// code to open up the bestiary
+                case 5 -> System.out.println("filler");// code to open up discovered items
+                case 6 -> achievementOption.run();// code to view achievements 
+                default ->  throw new RuntimeException("invalid menu option try again");
+            }
+            }catch(Exception e){
+                repeat = true;
             }
         }
     }
