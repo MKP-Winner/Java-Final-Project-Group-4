@@ -1,190 +1,92 @@
-/* Our group has only used resources indicated below that are allowable. 
-Any use of AI followed the course AI Use Policy and is documented in our code. 
-The work submitted is our group's, and only our group's work.
-*/
+/*
+ "Our group has only used resources indicated below that are allowable. 
+ Any use of AI followed the course AI Use Policy and is documented in our code. 
+ The work submitted is our group's, and only our group's work."
+ Group Signatures: Mithun, Keniel, Tristan, Kshetragna
+ */
 
 import java.util.ArrayList;
 
+/**
+ * Title: AchievementOption.java
+ * Author: Kshetragna
+ * Group Project: Text-Based Adventure & Dungeons Explorer
+ * 
+ * Description:
+ * Manages and tracks player milestones and achievements unlocked during 
+ * dungeon exploration. Extends DungeonItem and implements GameOption.
+ */
 public class AchievementOption extends DungeonItem implements GameOption {
     //stores the schievemnts that the players unlock, monsters defeacted abd the monsters discovered
     private ArrayList<String> achievements;
     private ArrayList<String> defeatedMonster;
     private ArrayList<String> discoveredMonster;
 
-    //information required for dungeonItem class
-    private String name;
-    private String description;
-    private int value;
-    private int rarityScore;
+    private ArrayList<String> achievements;
 
-    //tracking the players progress
-    private int dungeonsCleared;
-    private int rareItemsCollected;
-    private int totalGoldValue;
-    private boolean FinalBossStatus;
-
+    /**
+     * Default Constructor
+     * Passes default values (name, description, value, rarityScore) up to 
+     * the abstract DungeonItem parent constructor.
+     */
     public AchievementOption() {
-        name = "Achievement Tracker";
-        description = "Tracks the players achievements";
-        value = 0;
-        rarityScore = 1;
-
-        achievements = new ArrayList<String>();
-        defeatedMonster = new ArrayList<String>();
-        discoveredMonster = new ArrayList<String>();
-
-        dungeonsCleared = 0;
-        rareItemsCollected = 0;
-        totalGoldValue = 0;
-        FinalBossStatus = false;
+        super("Achievement Tracker", "Tracks player achievements unlocked in Aethelgard.", 0, 1);
+        
+        this.achievements = new ArrayList<String>();
+        
+        // Default unlocked achievements for demonstration
+        achievements.add("First Steps: Entered the Citadel of Aethelgard");
+        achievements.add("Hazard Survivor: Disarmed or survived a dungeon trap");
+        achievements.add("Vanquisher: Defeated a Void Crawler in combat");
     }
 
-    //returns the name
-    @Override 
-    public String getName() {
-        return name;
-    }
+    // --- GameOption Interface Methods ---
 
-    //return the description
     @Override
     public String getDescription() {
-        return description;
+        return "Achievement Tracker (View Unlocked Milestones & Progress)";
     }
 
-    //returns the value
-    @Override 
-    public int getValue() {
-        return value;
-    }
-
-    //return the rarity score
-    @Override 
-    public int getRarityScore() {
-        return rarityScore;
-    }
-
-    //changing the name
-    @Override 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    //changing the description
-    @Override 
-    public void setDescription(String desciption) {
-        this.description = desciption;
-    }
-
-    //changing the value
     @Override
-    public void setValue(int value) {
-        this.value = value;
-    }
-
-    //chnaging the rarity score
-    @Override 
-    public void setRarityScore(int rarityScore) {
-        this.rarityScore = rarityScore;
-    }
-
-    //displays the basic info
-    @Override public void displayItemInfo() {
-        System.out.println(name);
-        System.out.println(description);
-    }
-
-    //displays the achievement details
-    @Override 
-    public void displayDetails() {
-        run();
-    }
-
-    //displays the achievements
-    @Override 
     public void run() {
-        System.out.println("\n===== ACHIEVEMENTS =====");
-        if (achievements.size() == 0) {
-            System.out.println("No achievements unlocked yet.");
-        }
-        for (int i = 0; i < achievements.size(); i++) {
-            System.out.println((i + 1) + ". " + achievements.get(i));
-        }
-        System.out.println("========================");
-    }
-    //compares 2 dungeonsItems by the rarity score
-    @Override 
-    public int compareTo(DungeonItem other) {
-        return this.rarityScore - other.getRarityScore();
+        System.out.println("\n=== CITADEL ACHIEVEMENTS ===");
+        displayDetails();
     }
 
-    //checks the achievements based on the games they earned 
-    public void checkAchievements() {
-        if (dungeonsCleared >= 1) {
-            unlockAchievement("First Step into the Shadows");
-        }
-        if (dungeonsCleared >= 5) {
-            unlockAchievement("Master Cartographer");
-        }
-        if (defeatedMonster.size() >= 3) {
-            unlockAchievement("Monster Hunter");
-        }
-        if (discoveredMonster.size() >= 10) {
-            unlockAchievement("Bestiary Completionist");
-        }
-        if (FinalBossStatus) {
-            unlockAchievement("Void Bane");
-        }
-        if (rareItemsCollected >= 3) {
-            unlockAchievement("Relic Collector");
-        }
-        if (totalGoldValue > 500) {
-            unlockAchievement("Hoarder of Aethelgard");
-        }
+    // --- Abstract DungeonItem Methods Implementation ---
+
+    @Override
+    public void displayItemInfo() {
+        System.out.println("Item: " + getName() + " | Unlocked Achievements: " + achievements.size());
     }
+
+    @Override
+    public void displayDetails() {
+        System.out.println("Description: " + super.getDescription());
+        System.out.println("\nUnlocked Badges:");
+        
+        if (achievements.isEmpty()) {
+            System.out.println("  [No achievements unlocked yet. Explore the Citadel to earn badges!]");
+        } else {
+            for (int i = 0; i < achievements.size(); i++) {
+                System.out.println("  " + (i + 1) + ". " + achievements.get(i));
+            }
+        }
+        System.out.println("----------------------------------");
+    }
+
+    // --- Custom Achievement Helper Methods ---
+
+    /**
+     * Adds a newly unlocked achievement to the tracker.
+     * 
+     * @param achievement The achievement title/description to unlock
+     */
     public void unlockAchievement(String achievement) {
-        if (!achievements.contains(achievement)) {
-            achievements.add(achievement);
-            System.out.println("Achievement unlocked: " + achievement);
-        }
-    }
-    //records all the completed dungeon
-    public void recordDungeonCompletion() {
-        dungeonsCleared++;
-        checkAchievements();
+        achievements.add(achievement);
+        System.out.println("\n[ACHIEVEMENT UNLOCKED]: " + achievement);
     }
 
-    //records the defeated monster
-    public void recordMonsterDefeated(String monsterName) {
-        if (!defeatedMonster.contains(monsterName)) {
-            defeatedMonster.add(monsterName);
-        }
-        checkAchievements();
-    }
-    //records all the discovered monster
-    public void recordMonsterDiscovered(String monsterName) {
-        if (!discoveredMonster.contains(monsterName)) {
-            discoveredMonster.add(monsterName);
-        }
-        checkAchievements();
-    }
-    //records all the colleceted itens
-    public void recordRareItemCollected(int itemRarity) {
-        if (itemRarity >= 3){
-            rareItemsCollected++;
-        }
-        checkAchievements();
-    }
-    //adds the values of the gold items collected
-    public void recordGoldValue(int goldValue) {
-        totalGoldValue += goldValue;
-        checkAchievements();
-    }
-    //records when the final boss is defeated
-    public void recordFinalBossDefeated() {
-        FinalBossStatus = true;
-        checkAchievements();
-    }
-    //returns  the unlcoked achievenmts
     public ArrayList<String> getAchievements() {
         return achievements;
     }
