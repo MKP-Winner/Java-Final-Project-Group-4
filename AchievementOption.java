@@ -1,8 +1,9 @@
 /*
- "Our group has only used resources indicated below that are allowable. 
- Any use of AI followed the course AI Use Policy and is documented in our code. 
- The work submitted is our group's, and only our group's work."
- Group Signatures: Mithun, Keniel, Tristan, Kshetragna
+ * "Our group has only used resources indicated below that are allowable. 
+ * Any use of AI followed the course AI Use Policy and is documented in our code. 
+ * The work submitted is our group's, and only our group's work."
+ * 
+ * Group Signatures: Mithun, Keniel, Tristan, Kshetragna
  */
 
 import java.util.ArrayList;
@@ -13,16 +14,15 @@ import java.util.ArrayList;
  * Group Project: Text-Based Adventure & Dungeons Explorer
  * 
  * Description:
- * Manages and tracks player milestones and achievements unlocked during 
- * dungeon exploration. Extends DungeonItem and implements GameOption.
+ * Manages and tracks player milestones, unlocked achievements, defeated monsters, 
+ * and discovered creatures during dungeon exploration. Extends DungeonItem and implements GameOption.
  */
 public class AchievementOption extends DungeonItem implements GameOption {
-    //stores the schievemnts that the players unlock, monsters defeacted abd the monsters discovered
+
+    // Stores achievements, defeated monsters, and discovered monsters
     private ArrayList<String> achievements;
     private ArrayList<String> defeatedMonster;
     private ArrayList<String> discoveredMonster;
-
-    private ArrayList<String> achievements;
 
     /**
      * Default Constructor
@@ -33,6 +33,8 @@ public class AchievementOption extends DungeonItem implements GameOption {
         super("Achievement Tracker", "Tracks player achievements unlocked in Aethelgard.", 0, 1);
         
         this.achievements = new ArrayList<String>();
+        this.defeatedMonster = new ArrayList<String>();
+        this.discoveredMonster = new ArrayList<String>();
         
         // Default unlocked achievements for demonstration
         achievements.add("First Steps: Entered the Citadel of Aethelgard");
@@ -72,10 +74,13 @@ public class AchievementOption extends DungeonItem implements GameOption {
                 System.out.println("  " + (i + 1) + ". " + achievements.get(i));
             }
         }
+
+        System.out.println("\nMonsters Defeated: " + defeatedMonster.size());
+        System.out.println("Monsters Discovered: " + discoveredMonster.size());
         System.out.println("----------------------------------");
     }
 
-    // --- Custom Achievement Helper Methods ---
+    // --- Custom Achievement & Monster Tracking Helper Methods ---
 
     /**
      * Adds a newly unlocked achievement to the tracker.
@@ -83,11 +88,33 @@ public class AchievementOption extends DungeonItem implements GameOption {
      * @param achievement The achievement title/description to unlock
      */
     public void unlockAchievement(String achievement) {
-        achievements.add(achievement);
-        System.out.println("\n[ACHIEVEMENT UNLOCKED]: " + achievement);
+        if (!achievements.contains(achievement)) {
+            achievements.add(achievement);
+            System.out.println("\n[ACHIEVEMENT UNLOCKED]: " + achievement);
+        }
+    }
+
+    public void addDefeatedMonster(String monsterName) {
+        if (!defeatedMonster.contains(monsterName)) {
+            defeatedMonster.add(monsterName);
+        }
+    }
+
+    public void addDiscoveredMonster(String monsterName) {
+        if (!discoveredMonster.contains(monsterName)) {
+            discoveredMonster.add(monsterName);
+        }
     }
 
     public ArrayList<String> getAchievements() {
         return achievements;
+    }
+
+    public ArrayList<String> getDefeatedMonster() {
+        return defeatedMonster;
+    }
+
+    public ArrayList<String> getDiscoveredMonster() {
+        return discoveredMonster;
     }
 }
