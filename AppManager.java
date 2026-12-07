@@ -6,7 +6,6 @@
  * Group Signatures: Mithun, Keniel, Tristan, Kshetragna
  */
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -19,13 +18,13 @@ import java.util.Scanner;
  */
 public class AppManager {
 
-    // Variables for player data saving/loading
+    // --- Class Variables ---
     private int id;
     private String name;
     private int score;
     private int dungeonsCleared;
 
-    // Instance options
+    // Instance options for different game features
     private AchievementOption achievementOption = new AchievementOption();
     private DungeonExplorerOption explorerOption = new DungeonExplorerOption();
     private MonsterBestiaryOption bestiaryOption = new MonsterBestiaryOption();
@@ -85,37 +84,47 @@ public class AppManager {
         score = scanner.nextInt();
 
         System.out.print("Enter dungeons cleared: ");
-        dungeonsCleared = userIn.nextInt();
+        while (!scanner.hasNextInt()) {
+            System.out.println("Invalid number. Enter a valid integer:");
+            scanner.next();
+        }
+        dungeonsCleared = scanner.nextInt();
+        scanner.nextLine(); // consume newline
     }
 
-    //variables
-    private int id;
-    private String name;
-    private int score;
-    private int dungeonsCleared;
-    private AchievementOption achievementOption = new AchievementOption();
-
-    /**    (non-Javadoc) 
-     * method that checks user input to actually execute attached functionality 
-     * @see DungeonItem#selectionExecute()
+    /**
+     * Method that checks user input to execute attached functionality in a continuous loop.
      */
-    public void selectionExecute(){
-        boolean repeat = false;
-        do{ 
-            try{
-             switch(menuSelect()){
-                case 1 -> UserFile.loadPlayers();// code to load data from save file
-                case 2 -> {enterPlayerInformation();
-                    UserFile.savePlayer(id, name, score, dungeonsCleared);}// code to save data from save file
-                case 3 -> System.out.println("filler");// code to start the game
-                case 4 -> System.out.println("filler");// code to open up the bestiary
-                case 5 -> System.out.println("filler");// code to open up discovered items
-                case 6 -> achievementOption.run();// code to view achievements 
-                default ->  throw new RuntimeException("invalid menu option try again");
+    public void selectionExecute() {
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        System.out.println("\nWelcome, Explorer! Accessing the Citadel App Manager...");
+
+        do {
+            displayMenu();
+            int choice = menuSelect(scanner);
+
+            try {
+                switch (choice) {
+                    case 1 -> UserFile.loadPlayers();
+                    case 2 -> {
+                        enterPlayerInformation(scanner);
+                        UserFile.savePlayer(id, name, score, dungeonsCleared);
+                    }
+                    case 3 -> explorerOption.run();  // Start dungeon exploration
+                    case 4 -> bestiaryOption.run();  // View monster bestiary database
+                    case 5 -> lootVaultOption.run(); // View inventory and vault items
+                    case 6 -> achievementOption.run(); // View achievements
+                    case 7 -> {
+                        System.out.println("Exiting Citadel of Aethelgard. Farewell, Explorer!");
+                        running = false;
+                    }
+                    default -> System.out.println("[ERROR]: Invalid menu option. Please choose between 1 and 7.");
+                }
+            } catch (Exception e) {
+                System.out.println("[ERROR]: An unexpected error occurred: " + e.getMessage());
             }
-            }catch(Exception e){
-                repeat = true;
-            }
-        }
+        } while (running);
     }
 }
