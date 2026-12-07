@@ -17,6 +17,10 @@ import java.util.ArrayList;
  * dungeon exploration. Extends DungeonItem and implements GameOption.
  */
 public class AchievementOption extends DungeonItem implements GameOption {
+    //stores the schievemnts that the players unlock, monsters defeacted abd the monsters discovered
+    private ArrayList<String> achievements;
+    private ArrayList<String> defeatedMonster;
+    private ArrayList<String> discoveredMonster;
 
     private ArrayList<String> achievements;
 
