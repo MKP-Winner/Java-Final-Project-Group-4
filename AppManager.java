@@ -5,6 +5,7 @@
  Group Signatures: Mithun, Keniel, Tristan, Kshetragna
  */
 
+import java.util.ArrayList;
 import java.util.Scanner;
 public class AppManager{
 
@@ -54,7 +55,7 @@ public class AppManager{
      * method that checks user input to actually execute attached functionality 
      * @see DungeonItem#selectionExecute()
      */
-    public void selectionExecute(){
+    public void selectionExecute(ArrayList<LootVaultOption> lootVault, ArrayList<MonsterBestiaryOption> bestiary){
         boolean repeat = false;
         do{ 
             try{
@@ -62,9 +63,13 @@ public class AppManager{
                 case 1 -> UserFile.loadPlayers();// code to load data from save file
                 case 2 -> {enterPlayerInformation();
                     UserFile.savePlayer(id, name, score, dungeonsCleared);}// code to save data from save file
-                case 3 -> System.out.println("filler");// code to start the game
-                case 4 -> System.out.println("filler");// code to open up the bestiary
-                case 5 -> System.out.println("filler");// code to open up discovered items
+                case 3 -> DungeonExplorerOption();// code to start the game
+                case 4 -> for (int i = 0; i < bestiary.size(); i++){
+                            bestiary.get(i);
+                        };// code to open up the bestiary
+                case 5 -> for (int i = 0; i < lootVault.size(); i++){
+                            lootVault.get(i);
+                        };// code to open up discovered items
                 case 6 -> achievementOption.run();// code to view achievements 
                 default ->  throw new RuntimeException("invalid menu option try again");
             }
